@@ -1,0 +1,29 @@
+# Monitoring Alerts Configuration
+# Define alerting rules for automation failures and performance issues.
+
+alerts:
+  - name: automation_failure
+    description: Alert when any automation fails after retries
+    channel: "#ops-alerts"
+    severity: high
+    conditions:
+      - type: exit_code
+        value: non-zero
+      - type: retry_exhausted
+        value: true
+
+  - name: slow_execution
+    description: Alert when an automation takes longer than expected
+    channel: "#ops-alerts"
+    severity: medium
+    conditions:
+      - type: duration_exceeds
+        value: 300  # seconds
+
+  - name: missing_data
+    description: Alert when expected data sources return empty results
+    channel: "#data-alerts"
+    severity: low
+    conditions:
+      - type: output_empty
+        value: true

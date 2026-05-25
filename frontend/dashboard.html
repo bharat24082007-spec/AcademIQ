@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademiQ AI — Dashboard</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <!-- App Config & AI Engine -->
+    <script src="/static/js/firebase-config.js?v=3"></script>
+    <script src="/static/js/ai-engine.js?v=3"></script>
+</head>
+
+<body>
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">A</div>
+                <div>
+                    <div class="sidebar-logo-text">AcademiQ AI</div>
+                    <div class="sidebar-logo-sub">Academic Intelligence</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="sidebar-section">
+                    <div class="sidebar-section-label">Overview</div>
+                    <a class="sidebar-link active" data-page="overview" onclick="nav('overview')">
+                        <i data-lucide="layout-dashboard" class="icon"></i> Dashboard
+                    </a>
+                    <a class="sidebar-link" data-page="profile" onclick="nav('profile')">
+                        <i data-lucide="user" class="icon"></i> Student Profile
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-label">AI Tools</div>
+                    <a class="sidebar-link" data-page="planner" onclick="nav('planner')">
+                        <i data-lucide="calendar" class="icon"></i> Study Planner
+                    </a>
+                    <a class="sidebar-link" data-page="prediction" onclick="nav('prediction')">
+                        <i data-lucide="trending-up" class="icon"></i> AI Prediction
+                    </a>
+                    <a class="sidebar-link" data-page="risk" onclick="nav('risk')">
+                        <i data-lucide="shield-alert" class="icon"></i> Risk Detection
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-section-label">Planning</div>
+                    <a class="sidebar-link" data-page="cgpa" onclick="nav('cgpa')">
+                        <i data-lucide="target" class="icon"></i> CGPA Planner
+                    </a>
+                    <a class="sidebar-link" data-page="adaptive" onclick="nav('adaptive')">
+                        <i data-lucide="zap" class="icon"></i> Adaptive Engine
+                    </a>
+                    <a class="sidebar-link" data-page="placement" onclick="nav('placement')">
+                        <i data-lucide="briefcase" class="icon"></i> Placement Mode
+                    </a>
+                    <a class="sidebar-link" data-page="burnout" onclick="nav('burnout')">
+                        <i data-lucide="heart-pulse" class="icon"></i> Burnout Detector
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebarUser">
+                    <div class="sidebar-user-avatar" id="userAvatar">?</div>
+                    <div>
+                        <div class="sidebar-user-name" id="userName">Loading...</div>
+                        <div class="sidebar-user-role">B.Tech Student</div>
+                    </div>
+                </div>
+                <button class="sidebar-link" onclick="logout()"
+                    style="width:100%; margin-top:0.5rem; color:rgba(255,100,100,0.7);">
+                    <i data-lucide="log-out" class="icon"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="topbar">
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <button class="btn-icon" onclick="toggleSidebar()" id="menuBtn">
+                        <i data-lucide="menu" style="width:18px;height:18px;"></i>
+                    </button>
+                    <div>
+                        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn-icon" id="themeToggle">
+                        <i data-lucide="sun" style="width:17px;height:17px;"></i>
+                    </button>
+                    <div class="badge badge-teal" id="modeBadge">Semester Mode</div>
+                </div>
+            </header>
+
+            <!-- Page Container -->
+            <div class="page-content" id="pageContent">
+                <!-- pages injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/main_v2.js?v=4"></script>
+    <script src="/static/js/prediction.js?v=4"></script>
+    <script src="/static/js/planning.js?v=4"></script>
+    <script>
+        window.toast = function (msg, type = 'info') {
+            const tc = document.getElementById('toastContainer');
+            if (!tc) return;
+            const t = document.createElement('div');
+            t.className = `toast ${type}`;
+            t.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span> ${msg}`;
+            tc.appendChild(t);
+            setTimeout(() => { try { t.remove(); } catch (e) { } }, 4000);
+        };
+    </script>
+</body>
+
+</html>

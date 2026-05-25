@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcademiQ AI — Smart Academic Intelligence for B.Tech Students</title>
+  <meta name="description"
+    content="AI-powered academic assistant for B.Tech students. Predict performance, plan studies, detect risks, and achieve your target CGPA.">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-logo">AcademiQ<span style="color:var(--accent)">.</span></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container flex items-center justify-between w-full">
+      <a href="/" class="logo">
+        <div class="logo-icon">A</div>
+        AcademiQ <span class="text-accent" style="font-weight:400; font-size:1rem;">AI</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link active">Home</a>
+        <a href="#modules" class="nav-link">Modules</a>
+        <a href="#stats" class="nav-link">Impact</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <div class="flex items-center gap-1">
+        <button class="btn-icon" id="themeToggle" title="Toggle theme">
+          <i data-lucide="sun" style="width:17px;height:17px;"></i>
+        </button>
+        <a href="/login" class="btn btn-teal btn-sm" style="border-radius:var(--radius-full);">
+          <i data-lucide="log-in" style="width:15px;height:15px;"></i> Log In
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content"
+      style="display:flex; align-items:center; justify-content:space-between; min-height: calc(100vh - 70px);">
+      <div class="hero-text fade-in">
+        <p class="hero-eyebrow">🎓 Your Academic Intelligence Partner</p>
+        <h1 class="hero-headline">
+          Learn, Predict, and<br>
+          Achieve with <span class="text-accent">AI-Powered</span><br>
+          Guidance
+        </h1>
+        <p class="hero-description">
+          The smartest academic assistant for B.Tech students. Get personalized study plans, predict your semester GPA,
+          detect at-risk subjects—all powered by AI.
+        </p>
+        <div class="hero-actions">
+          <a href="/login" class="btn btn-primary btn-lg">
+            Get Started Now
+            <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+          </a>
+          <a href="#modules" class="btn btn-ghost" style="color:rgba(255,255,255,0.85); font-size:0.95rem;">
+            <i data-lucide="play-circle" style="width:18px;height:18px; margin-right:0.3rem;"></i>
+            See Features
+          </a>
+        </div>
+        <div class="hero-stat" style="margin-top:2.5rem;">
+          <div class="hero-rating-badge">
+            <span style="font-size:1.1rem;">⭐</span>
+            <div>
+              <div class="rating-score">4.9</div>
+              <div class="rating-label">Student Rating</div>
+            </div>
+          </div>
+          <div style="color:rgba(255,255,255,0.7); font-size:0.85rem;">
+            Trusted by <strong style="color:var(--accent);">10,000+</strong><br>engineering students
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual / Floating Image Area -->
+      <div
+        style="position:relative; flex:1; display:flex; justify-content:center; align-items:center; min-height:500px; max-width:560px;">
+        <!-- Mock Dashboard Preview -->
+        <div
+          style="background:rgba(255,255,255,0.1); backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,0.2); border-radius:24px; padding:1.5rem; width:320px; animation:floatUp 4s ease-in-out infinite;">
+          <div style="font-size:0.8rem; color:rgba(255,255,255,0.7); margin-bottom:0.75rem; font-weight:600;">📊 Your
+            GPA Prediction</div>
+          <div style="font-size:3.5rem; font-weight:900; color:var(--accent); line-height:1;">8.7</div>
+          <div style="color:rgba(255,255,255,0.65); font-size:0.82rem; margin-bottom:1rem;">Predicted this semester
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:0.75rem; color:rgba(255,255,255,0.7); margin-bottom:0.3rem;">
+                <span>Data Structures</span><span>78%</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.15); height:5px; border-radius:99px;">
+                <div style="background:var(--lime); height:100%; width:78%; border-radius:99px;"></div>
+              </div>
+            </div>
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:0.75rem; color:rgba(255,255,255,0.7); margin-bottom:0.3rem;">
+                <span>OS</span><span>62%</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.15); height:5px; border-radius:99px;">
+                <div style="background:#f59e0b; height:100%; width:62%; border-radius:99px;"></div>
+              </div>
+            </div>
+            <div>
+              <div
+                style="display:flex; justify-content:space-between; font-size:0.75rem; color:rgba(255,255,255,0.7); margin-bottom:0.3rem;">
+                <span>DBMS</span><span>85%</span>
+              </div>
+              <div style="background:rgba(255,255,255,0.15); height:5px; border-radius:99px;">
+                <div style="background:#22c55e; height:100%; width:85%; border-radius:99px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Stat Cards -->
+        <div class="floating-stats">
+          <div class="float-card">
+            <div class="float-card-icon">📚</div>
+            <div class="float-card-label">Courses Tracked</div>
+            <div class="float-card-value">1,200+</div>
+          </div>
+          <div class="float-card">
+            <div class="float-card-icon">👨‍🎓</div>
+            <div class="float-card-label">Active Students</div>
+            <div class="float-card-value">20,000+</div>
+          </div>
+          <div class="float-card">
+            <div class="float-card-icon">🤖</div>
+            <div class="float-card-label">AI Predictions</div>
+            <div class="float-card-value">50,000+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Tiles Row -->
+  <section class="features-section" id="features">
+    <div class="features-row">
+      <div class="feature-tile">
+        <div class="feature-tile-icon">🧠</div>
+        <div class="feature-tile-title">AI Study Planner</div>
+        <div class="feature-tile-desc">Auto-generated weekly timetable based on your credits and weak areas.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-tile-icon">📈</div>
+        <div class="feature-tile-title">Performance Forecast</div>
+        <div class="feature-tile-desc">Predict your GPA and backlog probability before exams even happen.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-tile-icon">⚡</div>
+        <div class="feature-tile-title">Easy to Use</div>
+        <div class="feature-tile-desc">Clean dashboard designed for engineers. Enter data, get instant insights.</div>
+      </div>
+      <div class="feature-tile">
+        <div class="feature-tile-icon">🎯</div>
+        <div class="feature-tile-title">CGPA Strategy</div>
+        <div class="feature-tile-desc">Set your target CGPA and get a precise roadmap to achieve it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Banner -->
+  <section class="section" id="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stats-row-item">
+          <div class="stats-row-number" data-target="20000">0</div>
+          <div class="stats-row-label">Students Enrolled</div>
+        </div>
+        <div class="stats-row-item">
+          <div class="stats-row-number" data-target="95">0</div>
+          <div class="stats-row-label">% Prediction Accuracy</div>
+        </div>
+        <div class="stats-row-item">
+          <div class="stats-row-number" data-target="9">0</div>
+          <div class="stats-row-label">AI Modules Included</div>
+        </div>
+        <div class="stats-row-item">
+          <div class="stats-row-number" data-target="400">0</div>
+          <div class="stats-row-label">Colleges Supported</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="section section-alt" id="modules">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:3rem;">
+        <div class="section-eyebrow">Core Modules</div>
+        <h2>Everything You Need to <span class="text-teal">Ace Your Semester</span></h2>
+        <p style="max-width:540px; margin:1rem auto 0; font-size:1rem;">9 powerful AI-driven modules designed
+          specifically for B.Tech curriculum and grading systems.</p>
+      </div>
+      <div class="grid-3" style="gap:1.5rem;">
+        <div class="feature-card">
+          <div class="feature-card-icon">👤</div>
+          <h3>Student Profile</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Branch, semester, subjects, credits, attendance — your
+            complete academic fingerprint.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">📅</div>
+          <h3>Smart Study Planner</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">AI-crafted weekly timetable. Automatically rebalances for
+            weak subjects and upcoming exams.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🔮</div>
+          <h3>AI Performance Prediction</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Linear Regression for marks, Logistic Regression for
+            pass/fail probability. Real ML logic.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🚨</div>
+          <h3>Risk Detection</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">🟢 Low / 🟠 Medium / 🔴 High risk flagging per subject with
+            animated alerts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🎯</div>
+          <h3>Target CGPA Planner</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Set your goal CGPA. Get exact marks required per subject and
+            extra hours needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">⚙️</div>
+          <h3>Adaptive Study Engine</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Automatically increases focus time on weak subjects and
+            adjusts schedule near exams.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">💼</div>
+          <h3>Placement Mode</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Final-year mode with DSA practice, aptitude sessions, and
+            mock test tracking alongside academics.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-icon">🧘</div>
+          <h3>Burnout Detector</h3>
+          <p style="margin-top:0.5rem; font-size:0.88rem;">Detects drop in study hours, over-study patterns, and
+            performance decline. Smart suggestions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background:var(--teal); text-align:center;" id="contact">
+    <div class="container">
+      <div style="max-width:600px; margin:0 auto;">
+        <h2 style="color:white; margin-bottom:1rem;">Ready to Take Control of Your Academics?</h2>
+        <p style="color:rgba(255,255,255,0.8); font-size:1rem; margin-bottom:2rem;">Join thousands of B.Tech students
+          already using AcademiQ AI to predict, plan, and perform better.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="/login" class="btn btn-primary btn-lg">Start For Free</a>
+          <a href="#features" class="btn"
+            style="background:rgba(255,255,255,0.15); color:white; border:1px solid rgba(255,255,255,0.3);">Learn
+            More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">🎓 AcademiQ AI</div>
+          <div class="footer-brand-desc">AI-powered academic intelligence platform built specifically for B.Tech
+            engineering students across India.</div>
+        </div>
+        <div>
+          <div class="footer-col-title">Platform</div>
+          <a href="/login" class="footer-link">Dashboard</a>
+          <a href="#modules" class="footer-link">Modules</a>
+          <a href="#stats" class="footer-link">About</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Features</div>
+          <a href="#" class="footer-link">Study Planner</a>
+          <a href="#" class="footer-link">GPA Predictor</a>
+          <a href="#" class="footer-link">Placement Mode</a>
+        </div>
+        <div>
+          <div class="footer-col-title">Support</div>
+          <a href="#" class="footer-link">Documentation</a>
+          <a href="#" class="footer-link">Contact Us</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 AcademiQ AI. Built for B.Tech students.</div>
+        <div style="color:rgba(255,255,255,0.4);">Made with 💚 for engineering excellence</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ─── Loader ───────────────────────────────────────────────
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 800);
+    });
+
+    // ─── Theme Toggle ─────────────────────────────────────────
+    const themeBtn = document.getElementById('themeToggle');
+    let dark = localStorage.getItem('theme') === 'dark';
+    applyTheme();
+
+    themeBtn.addEventListener('click', () => {
+      dark = !dark;
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+      applyTheme();
+    });
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      themeBtn.innerHTML = dark
+        ? '<i data-lucide="moon" style="width:17px;height:17px;"></i>'
+        : '<i data-lucide="sun" style="width:17px;height:17px;"></i>';
+      lucide.createIcons();
+    }
+
+    // ─── Navbar scroll effect ─────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // ─── Counter Animation ────────────────────────────────────
+    const counters = document.querySelectorAll('[data-target]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => observer.observe(c));
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current).toLocaleString() + (target >= 100 ? (target === 95 ? '%' : '+') : '');
+      }, 16);
+    }
+
+    // ─── Smooth nav scrolling ─────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    window.toast = function (msg, type = 'info') {
+      const tc = document.getElementById('toastContainer');
+      if (!tc) return;
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span> ${msg}`;
+      tc.appendChild(t);
+      setTimeout(() => { try { t.remove(); } catch (e) { } }, 4000);
+    };
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
+</script>
+</body>
+
+</html>

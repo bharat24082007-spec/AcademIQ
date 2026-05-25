@@ -1,0 +1,6 @@
+automations:
+  - name: send_weekly_report
+    trigger: cron("0 9 * * MON")
+    directive: directives/send_weekly_report.md
+    on_failure: notify_slack
+    priority: normal

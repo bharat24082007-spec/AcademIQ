@@ -1,0 +1,41 @@
+# Ignore secrets
+.env
+
+# Logs (generated at runtime)
+logs/*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Database
+*.db
+*.sqlite3
+
+# Firebase cache
+.firebase/
+
+# Temp credentials and logs
+gcloud_*.txt
+railway_*.txt
+deploy_out.txt
