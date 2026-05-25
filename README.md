@@ -259,7 +259,7 @@ AcademIQ AI serves as an academic compass. By transitioning from hindsight analy
 ---
 
 ## Author & Contact
-* **Developer**: Bhara
+* **Developer**: Desineedi Bharat Charam
 * **GitHub**: [github.com/bhara](https://github.com/bhara) *(Replace with your username!)*
 * **Academic Institution**: B.Tech Program
 
